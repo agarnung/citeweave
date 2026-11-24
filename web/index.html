@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CiteWeave — a local-first citation graph</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">◈</span>
+      <div>
+        <h1>CiteWeave</h1>
+        <p>A local-first citation graph on Relate by Neo4j</p>
+      </div>
+    </div>
+    <div class="status" id="status">connecting…</div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <section class="panel">
+        <h2>Graph at a glance</h2>
+        <div id="stats" class="stats">Loading…</div>
+      </section>
+
+      <section class="panel">
+        <h2>Top topics</h2>
+        <ol id="topics" class="topics"></ol>
+      </section>
+
+      <section class="panel">
+        <h2>Papers per year</h2>
+        <div id="timeline" class="timeline"></div>
+      </section>
+    </aside>
+
+    <section class="content">
+      <form id="search-form" class="search" autocomplete="off">
+        <input id="search-input" type="search" placeholder="Search titles and abstracts — try “link prediction”" />
+        <button type="submit">Search</button>
+        <button type="button" id="graph-aware" class="toggle-button" aria-pressed="false" title="Diffuse the hybrid scores over the citation graph">Graph-aware</button>
+      </form>
+      <div class="chips" id="chips">
+        <button data-q="link prediction">link prediction</button>
+        <button data-q="knowledge graph embedding">knowledge graph embedding</button>
+        <button data-q="graph neural networks">graph neural networks</button>
+        <button data-q="question answering">question answering</button>
+      </div>
+
+      <section id="graph-panel" class="graph-panel hidden">
+        <div class="section-head">
+          <h2>Citation neighbourhood</h2>
+          <span class="mode-badge" id="graph-mode">hybrid</span>
+          <span class="muted" id="graph-meta"></span>
+        </div>
+        <svg id="graph" viewBox="0 0 860 560" role="img" aria-label="Citation graph"></svg>
+        <div class="legend">
+          <span><i class="dot center"></i>selected</span>
+          <span><i class="dot ref"></i>references</span>
+          <span><i class="dot cite"></i>cited by</span>
+          <span><i class="dot author"></i>authors</span>
+          <span><i class="dot topic"></i>topics</span>
+        </div>
+      </section>
+
+      <section class="tools">
+        <div class="tool">
+          <h2>Bridge two topics</h2>
+          <p class="muted">Papers that cite across two research areas.</p>
+          <form id="bridge-form" class="inline">
+            <input id="bridge-left" placeholder="e.g. Topic Modeling" />
+            <span>↔</span>
+            <input id="bridge-right" placeholder="e.g. Advanced Graph Neural Networks" />
+            <button type="submit">Find</button>
+          </form>
+          <div id="bridge-results" class="mini-results"></div>
+        </div>
+
+        <div class="tool">
+          <h2>Spectral lab</h2>
+          <p class="muted">Graph-aware views of the citation neighbourhood.</p>
+          <div class="inline">
+            <button id="community-view">Communities</button>
+            <button id="core-view">Fiedler core</button>
+            <button id="influence-view">Influence</button>
+          </div>
+          <div id="spectral-results" class="mini-results"></div>
+        </div>
+
+        <div class="tool">
+          <h2>Citation path</h2>
+          <p class="muted">Shortest path between two papers in the citation graph.</p>
+          <form id="path-form" class="inline">
+            <input id="path-source" placeholder="Source key, e.g. W2094728533" />
+            <input id="path-target" placeholder="Target key, e.g. W2971167006" />
+            <button type="submit">Trace</button>
+          </form>
+          <div id="path-results" class="mini-results"></div>
+        </div>
+
+        <div class="tool">
+          <h2>Find collaborators</h2>
+          <p class="muted">Co-authors ranked by shared papers.</p>
+          <form id="author-form" class="inline">
+            <input id="author-input" placeholder="Author name, e.g. Jure Leskovec" />
+            <button type="submit">Find</button>
+          </form>
+          <div id="author-results" class="mini-results"></div>
+        </div>
+      </section>
+
+      <div class="split">
+        <section class="results-column">
+          <div class="section-head">
+            <h2 id="results-title">Start with a search</h2>
+            <span id="results-count" class="muted"></span>
+          </div>
+          <div id="results" class="results">
+            <p class="empty">Search the graph, then click a paper to walk its citations.</p>
+          </div>
+        </section>
+
+        <section class="detail-column">
+          <article id="detail" class="detail hidden"></article>
+        </section>
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Relate directory store · local embeddings · OpenAlex CC0 sample</span>
+    <a href="/api/export" target="_blank" rel="noreferrer">Export graph JSON</a>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

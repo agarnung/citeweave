@@ -1,0 +1,327 @@
+{
+  "format_version": 5,
+  "next_node_id": 1063,
+  "next_rel_id": 2638,
+  "checkpoint_lsn": 51,
+  "commit_ts": 51,
+  "node_parts": [
+    {
+      "path": "nodes/0-262144-0d4bd5944a49c971b9d47cfd20942734.parquet",
+      "id_lo": 0,
+      "id_hi": 262144,
+      "rows": 1063,
+      "bytes": 740527
+    }
+  ],
+  "rel_parts": [
+    {
+      "path": "relationships/0-262144-a09ec9ce22c611e3e99ba13ccf4327ac.parquet",
+      "id_lo": 0,
+      "id_hi": 262144,
+      "rows": 2638,
+      "bytes": 27861
+    }
+  ],
+  "bytes_per_node": 696.6387582314205,
+  "bytes_per_rel": 10.561410159211524,
+  "codec": "parquet",
+  "indexes": [
+    {
+      "name": "author_key",
+      "label": "Author",
+      "property": "key#RANGE#author_key"
+    },
+    {
+      "name": "author_name",
+      "label": "Author",
+      "property": "name"
+    },
+    {
+      "name": "field_key",
+      "label": "Field",
+      "property": "key#RANGE#field_key"
+    },
+    {
+      "name": "paper_embed",
+      "label": "Paper",
+      "property": "embedding#VECTOR#paper_embed"
+    },
+    {
+      "name": "paper_key",
+      "label": "Paper",
+      "property": "key#RANGE#paper_key"
+    },
+    {
+      "name": "paper_text",
+      "label": "Paper",
+      "property": "title,abstract#FULLTEXT#paper_text"
+    },
+    {
+      "name": "paper_year",
+      "label": "Paper",
+      "property": "year"
+    },
+    {
+      "name": "topic_key",
+      "label": "Topic",
+      "property": "key#RANGE#topic_key"
+    },
+    {
+      "name": "topic_name",
+      "label": "Topic",
+      "property": "name"
+    },
+    {
+      "name": "venue_key",
+      "label": "Venue",
+      "property": "key#RANGE#venue_key"
+    }
+  ],
+  "constraints": [
+    {
+      "name": "author_key",
+      "relationship": false,
+      "label": "Author",
+      "properties": [
+        "key"
+      ],
+      "kind": "unique",
+      "property_type": null
+    },
+    {
+      "name": "field_key",
+      "relationship": false,
+      "label": "Field",
+      "properties": [
+        "key"
+      ],
+      "kind": "unique",
+      "property_type": null
+    },
+    {
+      "name": "paper_key",
+      "relationship": false,
+      "label": "Paper",
+      "properties": [
+        "key"
+      ],
+      "kind": "unique",
+      "property_type": null
+    },
+    {
+      "name": "topic_key",
+      "relationship": false,
+      "label": "Topic",
+      "properties": [
+        "key"
+      ],
+      "kind": "unique",
+      "property_type": null
+    },
+    {
+      "name": "venue_key",
+      "relationship": false,
+      "label": "Venue",
+      "properties": [
+        "key"
+      ],
+      "kind": "unique",
+      "property_type": null
+    }
+  ],
+  "theater": {
+    "databases": {
+      "neo4j": [
+        25,
+        false
+      ],
+      "system": [
+        25,
+        false
+      ],
+      "system_ontologies": [
+        25,
+        false
+      ]
+    },
+    "index_details": {
+      "author_key": {
+        "kind": "Range",
+        "relationship": false,
+        "labels": [
+          "Author"
+        ],
+        "properties": [
+          "key"
+        ],
+        "with_properties": []
+      },
+      "author_name": {
+        "kind": "Range",
+        "relationship": false,
+        "labels": [
+          "Author"
+        ],
+        "properties": [
+          "name"
+        ],
+        "with_properties": []
+      },
+      "field_key": {
+        "kind": "Range",
+        "relationship": false,
+        "labels": [
+          "Field"
+        ],
+        "properties": [
+          "key"
+        ],
+        "with_properties": []
+      },
+      "paper_embed": {
+        "kind": "Vector",
+        "relationship": false,
+        "labels": [
+          "Paper"
+        ],
+        "properties": [
+          "embedding"
+        ],
+        "with_properties": []
+      },
+      "paper_key": {
+        "kind": "Range",
+        "relationship": false,
+        "labels": [
+          "Paper"
+        ],
+        "properties": [
+          "key"
+        ],
+        "with_properties": []
+      },
+      "paper_text": {
+        "kind": "Fulltext",
+        "relationship": false,
+        "labels": [
+          "Paper"
+        ],
+        "properties": [
+          "title",
+          "abstract"
+        ],
+        "with_properties": []
+      },
+      "paper_year": {
+        "kind": "Range",
+        "relationship": false,
+        "labels": [
+          "Paper"
+        ],
+        "properties": [
+          "year"
+        ],
+        "with_properties": []
+      },
+      "topic_key": {
+        "kind": "Range",
+        "relationship": false,
+        "labels": [
+          "Topic"
+        ],
+        "properties": [
+          "key"
+        ],
+        "with_properties": []
+      },
+      "topic_name": {
+        "kind": "Range",
+        "relationship": false,
+        "labels": [
+          "Topic"
+        ],
+        "properties": [
+          "name"
+        ],
+        "with_properties": []
+      },
+      "venue_key": {
+        "kind": "Range",
+        "relationship": false,
+        "labels": [
+          "Venue"
+        ],
+        "properties": [
+          "key"
+        ],
+        "with_properties": []
+      }
+    },
+    "index_options": {
+      "author_key": {},
+      "author_name": {},
+      "field_key": {},
+      "paper_embed": {
+        "indexConfig": {
+          "t": "map",
+          "v": {
+            "vector.default_search_expansion_factor": {
+              "t": "float",
+              "v": 3.0
+            },
+            "vector.dimensions": {
+              "t": "int",
+              "v": 384
+            },
+            "vector.hnsw.ef_construction": {
+              "t": "int",
+              "v": 100
+            },
+            "vector.hnsw.m": {
+              "t": "int",
+              "v": 16
+            },
+            "vector.quantization.type": {
+              "t": "string",
+              "v": "BINARY"
+            },
+            "vector.similarity_function": {
+              "t": "string",
+              "v": "COSINE"
+            }
+          }
+        }
+      },
+      "paper_key": {},
+      "paper_text": {
+        "indexConfig": {
+          "t": "map",
+          "v": {
+            "fulltext.analyzer": {
+              "t": "string",
+              "v": "standard-no-stop-words"
+            },
+            "fulltext.eventually_consistent": {
+              "t": "bool",
+              "v": false
+            }
+          }
+        }
+      },
+      "paper_year": {},
+      "topic_key": {},
+      "topic_name": {},
+      "venue_key": {}
+    },
+    "graph_types": {},
+    "current_graph_type": {
+      "node_types": [],
+      "edge_types": [],
+      "constraints": [],
+      "drop_constraint_names": []
+    },
+    "derived_constraints": {}
+  },
+  "query_engine": "in-memory",
+  "write_engine": "local"
+}

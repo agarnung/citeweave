@@ -1,0 +1,10 @@
+CREATE RANGE INDEX `author_name` FOR (n:`Author`) ON (n.`name`);
+CREATE VECTOR INDEX `paper_embed` FOR (n:`Paper`) ON (n.`embedding`) OPTIONS {indexConfig: {`vector.default_search_expansion_factor`: 3.0,`vector.dimensions`: 384,`vector.hnsw.ef_construction`: 100,`vector.hnsw.m`: 16,`vector.quantization.type`: 'BINARY',`vector.similarity_function`: 'COSINE'}};
+CREATE FULLTEXT INDEX `paper_text` FOR (n:`Paper`) ON EACH [n.`title`, n.`abstract`] OPTIONS {indexConfig: {`fulltext.analyzer`: 'standard-no-stop-words',`fulltext.eventually_consistent`: false}};
+CREATE RANGE INDEX `paper_year` FOR (n:`Paper`) ON (n.`year`);
+CREATE RANGE INDEX `topic_name` FOR (n:`Topic`) ON (n.`name`);
+CREATE CONSTRAINT `author_key` FOR (n:`Author`) REQUIRE (n.`key`) IS UNIQUE;
+CREATE CONSTRAINT `field_key` FOR (n:`Field`) REQUIRE (n.`key`) IS UNIQUE;
+CREATE CONSTRAINT `paper_key` FOR (n:`Paper`) REQUIRE (n.`key`) IS UNIQUE;
+CREATE CONSTRAINT `topic_key` FOR (n:`Topic`) REQUIRE (n.`key`) IS UNIQUE;
+CREATE CONSTRAINT `venue_key` FOR (n:`Venue`) REQUIRE (n.`key`) IS UNIQUE;
