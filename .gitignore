@@ -17,3 +17,6 @@ store/citeweave/wal/
 
 # Local video production
 video-edit/
+
+# Private notes and media (not part of the code repo)
+private/

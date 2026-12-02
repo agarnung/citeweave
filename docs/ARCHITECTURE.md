@@ -48,11 +48,11 @@ edge.
 
 ## Why a directory store
 
-The hackathon asks for a persistent store that judges can inspect. A directory
+The design uses a persistent store that anyone can inspect. A directory
 store is the right shape for that:
 
 - **It is inspectable.** `store/citeweave/` is committed in this repository:
-  a manifest, a write-ahead log and Parquet snapshots. Judges can point Relate at
+  a manifest, a write-ahead log and Parquet snapshots. Anyone can point Relate at
   it, or read the manifest, without running the app first.
 - **It is local-first.** No server, no signup, no network. The whole graph is one
   directory the user owns.

@@ -4,8 +4,6 @@
 
 Built for the [Relate by Neo4j Hackathon](https://relate.devpost.com/) at NODES 2026.
 
-![CiteWeave web UI](docs/screenshot.png)
-
 ## Use case
 
 Researchers and students accumulate papers and BibTeX, but the relationships that
@@ -28,7 +26,7 @@ the questions.
 - **Mode: directory.** The store is `store/citeweave/`, committed in this
   repository. It is a Relate directory with a manifest, a write-ahead log and
   Parquet snapshots.
-- **Why this mode:** judges can inspect the graph without running the app first,
+- **Why this mode:** anyone can inspect the graph without running the app first,
   the data survives restarts, and the user owns one directory instead of a
   service. In-memory would disappear when the process stops.
 - **What the graph models:**
@@ -208,7 +206,7 @@ store/citeweave/
 ```
 
 Point any command at it with `--store store/citeweave`; that is the default.
-Judges can inspect the directory directly, or open it with Relate and run Cypher.
+Anyone can inspect the directory directly, or open it with Relate and run Cypher.
 The store is regenerated from `data/knowledge-graph.json` by `citeweave ingest`
 and is deterministic in content apart from the write-ahead log.
 
@@ -282,7 +280,7 @@ data/            bundled datasets and raw snapshot
 store/citeweave/ persistent Relate directory store
 scripts/         fetch/build the dataset
 tests/           81 tests
-docs/            architecture, provenance, demo script, submission notes
+docs/            architecture, provenance, spectral methods, experiment
 ```
 
 ## Documentation
@@ -290,10 +288,6 @@ docs/            architecture, provenance, demo script, submission notes
 - [Architecture](docs/ARCHITECTURE.md) — graph model, schema, ingestion, search.
 - [Spectral methods](docs/SPECTRAL.md) — heat kernel, Fiedler communities, core, paths.
 - [Experiment](docs/EXPERIMENT.md) — reproducible structural comparison.
-- [Video script](docs/DEMO.md) — 1:56 shot map and narration.
-- [Slides](docs/SLIDES.md) — slide content and the HTML deck.
-- [YouTube metadata](docs/YOUTUBE.md) — title, description, chapters, tags.
-- [Storyboard](docs/STORYBOARD.md) — visual direction per shot.
 - [Provenance](docs/PROVENANCE.md) — OpenAlex query, license, embeddings.
 
 ## Rebuilding the dataset
