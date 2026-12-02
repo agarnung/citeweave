@@ -2,8 +2,6 @@
 
 **A local-first citation graph: turn a BibTeX file into a queryable graph in Relate by Neo4j, with hybrid search and citation traversal, and no server to deploy.**
 
-Built for the [Relate by Neo4j Hackathon](https://relate.devpost.com/) at NODES 2026.
-
 ## Use case
 
 Researchers and students accumulate papers and BibTeX, but the relationships that
@@ -176,7 +174,7 @@ The UI is plain HTML, CSS and JavaScript served by the Python process. It has:
 - a citation-path tool between two papers;
 - graph stats, top topics and papers per year.
 
-No framework, no build step, no CDN. The screenshot at the top is the real UI.
+No framework, no build step, no CDN.
 
 ## Data
 
