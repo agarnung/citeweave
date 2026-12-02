@@ -2,7 +2,7 @@
 
 ## Title
 
-CiteWeave — a local-first citation graph on Relate by Neo4j (Kiroween 2026)
+CiteWeave — a local-first citation graph on Relate by Neo4j
 
 ## Description
 
@@ -20,21 +20,21 @@ works on it, and which paper bridges two areas.
 Code (MIT): https://github.com/agarnung/citeweave
 Built with: Python, relate-db, Neo4j, numpy, fastembed, HTML, CSS, JavaScript.
 
-#Kiroween #Kiro #Neo4j #Relate #GraphDatabase #Cypher #InformationRetrieval
+#Neo4j #Relate #GraphDatabase #Cypher #InformationRetrieval #Python
 
 ## Chapters
 
 0:00 Intro
-0:12 The problem
-0:30 Search
-0:52 Graph-aware
-1:12 Spectral lab
-1:34 Path and influence
-1:56 Experiment
-2:14 Tests
-2:30 Close
+0:11 The problem
+0:31 Search
+0:49 Graph-aware
+0:59 Spectral lab
+1:11 Citation path
+1:22 Experiment
+1:37 Tests
+1:47 Close
 
 ## Thumbnail
 
-The CiteWeave UI with the graph in gold and the text “A citation graph
-that answers back.” No faces, no logos, high contrast.
+`video-edit/thumbnail.png` — the CiteWeave UI with the graph in gold and the
+text “A citation graph that answers back.” No faces, no logos, high contrast.

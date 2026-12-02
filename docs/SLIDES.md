@@ -93,4 +93,4 @@ citeweave verify
 
 ## 10 — Close
 
-**CiteWeave** · MIT · store committed in the repo · built with Kiro.
+**CiteWeave** · MIT · store committed in the repo · built with Python and Relate.

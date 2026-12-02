@@ -1,4 +1,4 @@
-# CiteWeave — storyboard
+# CiteWeave — storyboard (1:56)
 
 ## Look
 
@@ -12,7 +12,7 @@
 
 ### 01 — Title (slide)
 
-The title card. Hold 12 s. No voice-over music; the voice starts at 0:04.
+The title card. Hold 11 s. No music; the voice starts at 0:02.
 
 ### 02 — The problem (screen)
 
@@ -49,7 +49,7 @@ Terminal: `pytest` → 81 passed, then `citeweave verify` → OK. Hold 16 s.
 
 ### 09 — Close (slide)
 
-Slide 10: repo, MIT, store in the repo, built with Kiro. Hold 10 s.
+Slide 10: repo, MIT, store in the repo, built with Python and Relate. Hold 9 s.
 
 ## Sound
 

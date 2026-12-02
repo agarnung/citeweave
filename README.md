@@ -1,7 +1,5 @@
 # CiteWeave
 
-> **GitHub topics (pendientes de añadir):** `relate`, `neo4j`, `graph-database`, `citation-network`, `spectral`, `python`
-
 **A local-first citation graph: turn a BibTeX file into a queryable graph in Relate by Neo4j, with hybrid search and citation traversal, and no server to deploy.**
 
 Built for the [Relate by Neo4j Hackathon](https://relate.devpost.com/) at NODES 2026.
@@ -292,12 +290,11 @@ docs/            architecture, provenance, demo script, submission notes
 - [Architecture](docs/ARCHITECTURE.md) — graph model, schema, ingestion, search.
 - [Spectral methods](docs/SPECTRAL.md) — heat kernel, Fiedler communities, core, paths.
 - [Experiment](docs/EXPERIMENT.md) — reproducible structural comparison.
-- [Video script](docs/DEMO.md) — 2:40 shot map and narration.
+- [Video script](docs/DEMO.md) — 1:56 shot map and narration.
 - [Slides](docs/SLIDES.md) — slide content and the HTML deck.
 - [YouTube metadata](docs/YOUTUBE.md) — title, description, chapters, tags.
 - [Storyboard](docs/STORYBOARD.md) — visual direction per shot.
 - [Provenance](docs/PROVENANCE.md) — OpenAlex query, license, embeddings.
-- [Submission notes](docs/SUBMISSION.md) — Devpost fields and checklist.
 
 ## Rebuilding the dataset
 
@@ -322,13 +319,6 @@ deterministic apart from the embedding model version.
   thread-affine; it is a local demo, not a multi-user service.
 - The hashed fallback embedding is lexical. Install `fastembed` for semantic
   embeddings.
-
-## Hackathon submission
-
-Public repository with the **`relate`** GitHub topic (required) and
-`relate-neo4j-hackathon` (recommended). The Devpost fields, the judging
-criteria mapping and the final checklist are in
-[`docs/SUBMISSION.md`](docs/SUBMISSION.md).
 
 ## License
 

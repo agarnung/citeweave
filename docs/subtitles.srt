@@ -1,0 +1,91 @@
+1
+00:00:00,000 --> 00:00:06,610
+CiteWeave is a local-first citation graph on Relate by Neo4j. It turns a BibTeX file into
+
+2
+00:00:06,660 --> 00:00:11,250
+a graph you can search, traverse and simplify, with no server.
+
+3
+00:00:11,300 --> 00:00:16,876
+Papers and BibTeX lose the relationships that make a collection useful: who cites whom,
+
+4
+00:00:16,926 --> 00:00:22,501
+who shares an author, which paper bridges two topics. A vector store keeps the text and
+
+5
+00:00:22,551 --> 00:00:28,127
+loses the graph. A graph database keeps the graph but usually needs a server. Relate is
+
+6
+00:00:28,177 --> 00:00:31,166
+the middle: an embedded graph in one directory.
+
+7
+00:00:31,216 --> 00:00:37,382
+Search is hybrid: a 384-dimension vector index over local embeddings, plus a full-text
+
+8
+00:00:37,432 --> 00:00:43,815
+index, fused with reciprocal rank fusion. The selected paper is the centre: references on
+
+9
+00:00:43,865 --> 00:00:48,802
+the left, citing papers on the right, authors below and topics above.
+
+10
+00:00:48,852 --> 00:00:54,341
+Graph-aware turns on the heat kernel. The hybrid scores are diffused over the citation
+
+11
+00:00:54,391 --> 00:00:59,430
+graph with the normalized Laplacian, and structurally connected papers move up.
+
+12
+00:00:59,480 --> 00:01:04,663
+Communities use the Fiedler vector and recursive bisection. The Fiedler core keeps the
+
+13
+00:01:04,713 --> 00:01:09,774
+papers that define the main split of a dense neighbourhood, so a long reference list
+
+14
+00:01:09,824 --> 00:01:11,234
+becomes a readable core.
+
+15
+00:01:11,284 --> 00:01:16,909
+The citation path is a breadth-first shortest path between two papers. Influence is
+
+16
+00:01:16,959 --> 00:01:22,174
+closeness centrality: the graph is the product, not a picture of the product.
+
+17
+00:01:22,224 --> 00:01:28,202
+The experiment is reproducible: twelve queries, five diffusion times and four structural
+
+18
+00:01:28,252 --> 00:01:34,299
+proxies. At t equals one point two, the top ten gain thirty-three percent in cited-by and
+
+19
+00:01:34,349 --> 00:01:36,834
+nineteen percent in community purity.
+
+20
+00:01:36,884 --> 00:01:43,664
+Eighty-one tests cover ingestion, search, traversal, spectral methods, the API and every
+
+21
+00:01:43,714 --> 00:01:47,390
+command line tool. Verify checks the live store.
+
+22
+00:01:47,440 --> 00:01:53,495
+The store is a directory in the repository, the code is MIT, and the experiment is
+
+23
+00:01:53,545 --> 00:01:56,026
+reproducible. Thanks for watching.
